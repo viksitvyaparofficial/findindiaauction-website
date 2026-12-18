@@ -12,12 +12,21 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    document.cookie = "fia_user_session=authenticated; path=/; max-age=86400; SameSite=Lax";
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || "Please register first before logging in.");
+      return;
+    }
     setSubmitted(true);
     const params = new URLSearchParams(window.location.search);
-    const nextPath = params.get("next") || "/auctions";
+    const nextPath = params.get("next") || "/profile";
     window.location.href = nextPath;
   };
 
