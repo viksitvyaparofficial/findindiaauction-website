@@ -236,7 +236,19 @@ export default function Footer() {
             Authorised Officer before bidding.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between pt-3 border-t border-slate-100 text-slate-500">
-            <p>&copy; {new Date().getFullYear()} FIND INDIA AUCTION. All Rights Reserved.</p>
+            <p>
+              &copy; {new Date().getFullYear()} FIND INDIA AUCTION. All Rights Reserved.{" "}
+              <span className="mx-1">|</span>{" "}
+              Developed by{" "}
+              <a
+                href="https://viksitvyapar.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-700 hover:text-[#e5252a] underline-offset-2 hover:underline"
+              >
+                Viksit Vyapar
+              </a>
+            </p>
             <div className="flex items-center gap-4 mt-2 sm:mt-0 text-xs">
               <Link href="/terms" className="hover:text-slate-800">Terms &amp; Conditions</Link>
               <span>|</span>
