@@ -82,9 +82,6 @@ export default function ContactPage() {
                     <a href="tel:919540259535" className="font-extrabold text-slate-900 hover:text-[#e5252a] block text-base mt-0.5">
                       +91-9540259535
                     </a>
-                    <a href="tel:919718929595" className="font-semibold text-slate-700 hover:text-[#e5252a] block">
-                      +91-9718929595
-                    </a>
                   </div>
 
                   <div>

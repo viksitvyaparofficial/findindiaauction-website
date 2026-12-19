@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               <strong>Find India Auction / Privacy Officer</strong><br />
               FIND INDIA AUCTION<br />
               Email: <strong>findindiaauction@gmail.com</strong><br />
-              Phone: <strong>+91-9540259535 / +91-9718929595</strong>
+              Phone: <strong>+91-9540259535</strong>
             </div>
           </section>
         </div>

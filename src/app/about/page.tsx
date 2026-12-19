@@ -57,9 +57,6 @@ export default function AboutPage() {
                   Direct Line: <a href="tel:919540259535" className="text-[#e5252a]">+91 9540259535</a>
                 </div>
                 <div className="bg-slate-50 px-4 py-2.5 rounded-lg border border-slate-200">
-                  Alternate: <a href="tel:919718929595" className="text-[#e5252a]">+91 9718929595</a>
-                </div>
-                <div className="bg-slate-50 px-4 py-2.5 rounded-lg border border-slate-200">
                   Support: <a href="mailto:findindiaauction@gmail.com" className="text-[#e5252a]">findindiaauction@gmail.com</a>
                 </div>
               </div>
