@@ -23,14 +23,27 @@ export default function AdvanceSearchPage() {
   const [maxPrice, setMaxPrice] = useState("");
   const [possession, setPossession] = useState<"All" | "Physical" | "Symbolic">("All");
 
+  const [allProperties, setAllProperties] = useState<AuctionItem[]>(AUCTIONS_DATA);
   const [filteredResults, setFilteredResults] = useState<AuctionItem[]>(AUCTIONS_DATA);
   const [hasSearched, setHasSearched] = useState(false);
+
+  React.useEffect(() => {
+    fetch("/api/properties")
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          setAllProperties(data.items);
+          setFilteredResults(data.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setHasSearched(true);
 
-    const results = AUCTIONS_DATA.filter((item) => {
+    const results = allProperties.filter((item) => {
       // Keyword match
       if (keyword.trim()) {
         const kw = keyword.toLowerCase();
@@ -94,7 +107,7 @@ export default function AdvanceSearchPage() {
     setMinPrice("");
     setMaxPrice("");
     setPossession("All");
-    setFilteredResults(AUCTIONS_DATA);
+    setFilteredResults(allProperties);
     setHasSearched(false);
   };
 

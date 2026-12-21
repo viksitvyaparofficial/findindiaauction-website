@@ -10,24 +10,34 @@ import { Mail, Lock, CheckCircle2, ArrowRight } from "lucide-react";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-    if (!res.ok) {
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
       const data = await res.json().catch(() => ({}));
-      alert(data.error || "Please register first before logging in.");
-      return;
+      if (!res.ok) {
+        setError(data.error || "Please register first before logging in.");
+        return;
+      }
+      setSubmitted(true);
+      const params = new URLSearchParams(window.location.search);
+      const nextPath = params.get("redirect") || params.get("next") || "/account";
+      window.location.href = nextPath;
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    setSubmitted(true);
-    const params = new URLSearchParams(window.location.search);
-    const nextPath = params.get("next") || "/profile";
-    window.location.href = nextPath;
   };
 
   return (

@@ -208,11 +208,18 @@ export default function AuthModal({ isOpen, onClose, defaultMode = "login" }: Au
                   </div>
                 </div>
 
+                {error && (
+                  <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                    {error}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-[#e5252a] hover:bg-[#cc1f24] text-white text-sm font-bold rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={loading}
+                  className="w-full py-2.5 px-4 bg-[#e5252a] hover:bg-[#cc1f24] disabled:opacity-60 text-white text-sm font-bold rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {mode === "login" ? "Sign In" : "Create Account"}
+                  {loading ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account"}
                 </button>
               </form>
 
