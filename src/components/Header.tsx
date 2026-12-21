@@ -1,17 +1,40 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, X, User, ChevronDown, LogOut, Building2, Heart, Share2, MessageSquare, Bell, Settings, PlusCircle } from "lucide-react";
 import AuthModal from "./AuthModal";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [userName, setUserName] = useState<string | null>(null);
   const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    const match = document.cookie.split("; ").find((row) => row.startsWith("fia_user_profile="));
+    if (match) {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(match.split("=")[1]));
+        if (parsed?.name) setUserName(parsed.name);
+      } catch {
+        setUserName(null);
+      }
+    }
+  }, [pathname]);
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUserName(null);
+    setAccountMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  }
 
   const openAuth = (mode: "login" | "register") => {
     setAuthMode(mode);
@@ -76,23 +99,56 @@ export default function Header() {
               })}
             </nav>
 
-            {/* Right CTAs matching findauction.in green buttons */}
-            <div className="hidden sm:flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => openAuth("register")}
-                className="px-4 py-2 rounded-md bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs font-black tracking-wider uppercase shadow-xs hover:shadow transition cursor-pointer"
-              >
-                REGISTER
-              </button>
+            {/* Right CTAs matching findauction.in green buttons or Account Menu */}
+            <div className="hidden sm:flex items-center gap-2.5 relative">
+              {userName ? (
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#141b36] hover:bg-[#1e2749] text-white text-xs font-bold shadow-xs transition cursor-pointer"
+                  >
+                    <User className="w-4 h-4 text-[#22c55e]" />
+                    <span className="max-w-[120px] truncate">{userName}</span>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                  {accountMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-xs font-semibold text-slate-700">
+                      <Link href="/account" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><User className="w-4 h-4 text-[#e5252a]" /> My Account</Link>
+                      <Link href="/account?tab=profile" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><User className="w-4 h-4 text-slate-500" /> My Profile</Link>
+                      <Link href="/account?tab=properties" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><Building2 className="w-4 h-4 text-slate-500" /> My Properties</Link>
+                      <Link href="/account?tab=add-property" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><PlusCircle className="w-4 h-4 text-slate-500" /> Add Property</Link>
+                      <Link href="/account?tab=saved" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><Heart className="w-4 h-4 text-slate-500" /> Saved Properties</Link>
+                      <Link href="/account?tab=shared" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><Share2 className="w-4 h-4 text-slate-500" /> Shared Properties</Link>
+                      <Link href="/account?tab=inquiries" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><MessageSquare className="w-4 h-4 text-slate-500" /> My Inquiries</Link>
+                      <Link href="/account?tab=notifications" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><Bell className="w-4 h-4 text-slate-500" /> Notifications</Link>
+                      <Link href="/account?tab=settings" onClick={() => setAccountMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 hover:bg-slate-50"><Settings className="w-4 h-4 text-slate-500" /> Settings</Link>
+                      <div className="border-t border-slate-100 my-1" />
+                      <button type="button" onClick={handleLogout} className="w-full flex items-center gap-2.5 px-4 py-2 text-red-600 hover:bg-red-50 text-left">
+                        <LogOut className="w-4 h-4" /> Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => openAuth("register")}
+                    className="px-4 py-2 rounded-md bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs font-black tracking-wider uppercase shadow-xs hover:shadow transition cursor-pointer"
+                  >
+                    REGISTER
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => openAuth("login")}
-                className="px-4 py-2 rounded-md bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs font-black tracking-wider uppercase shadow-xs hover:shadow transition cursor-pointer"
-              >
-                LOGIN
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuth("login")}
+                    className="px-4 py-2 rounded-md bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs font-black tracking-wider uppercase shadow-xs hover:shadow transition cursor-pointer"
+                  >
+                    LOGIN
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Mobile Hamburger */}

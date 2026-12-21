@@ -85,9 +85,26 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-bold uppercase text-slate-400 block">OFFICIAL SUPPORT EMAIL</span>
-                    <a href="mailto:findindiaauction@gmail.com" className="font-bold text-[#e5252a] hover:underline block">
-                      findindiaauction@gmail.com
+                    <span className="text-[11px] font-bold uppercase text-slate-400 block">CONTACT &amp; FEEDBACK</span>
+                    <p className="text-slate-600 text-xs">Contact our support staff</p>
+                    <a href="mailto:hello@findindiaauction.com" className="font-bold text-[#e5252a] hover:underline block">
+                      hello@findindiaauction.com
+                    </a>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-400 block">LIST PROPERTIES</span>
+                    <p className="text-slate-600 text-xs">For bank &amp; financial services</p>
+                    <a href="mailto:admin@findindiaauction.com" className="font-bold text-[#e5252a] hover:underline block">
+                      admin@findindiaauction.com
+                    </a>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-400 block">SALES</span>
+                    <p className="text-slate-600 text-xs">For promotion and business</p>
+                    <a href="mailto:sales@findindiaauction.com" className="font-bold text-[#e5252a] hover:underline block">
+                      sales@findindiaauction.com
                     </a>
                   </div>
 
