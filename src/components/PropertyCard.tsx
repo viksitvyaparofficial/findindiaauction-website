@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, Building, MapPin, ShieldCheck, Tag } from "lucide-react";
+import { Calendar, Building, MapPin, ShieldCheck, Tag, Share2, Copy, Check } from "lucide-react";
 import { AuctionItem } from "@/data/auctions";
 
 interface PropertyCardProps {
@@ -12,6 +12,47 @@ interface PropertyCardProps {
 
 export default function PropertyCard({ auction }: PropertyCardProps) {
   const [imageError, setImageError] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const getPropertyUrl = () => {
+    if (typeof window === "undefined") return `/auction/${auction.id}`;
+    return `${window.location.origin}/auction/${auction.id}`;
+  };
+
+  const handleNativeOrToggleShare = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = getPropertyUrl();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: auction.title, text: `${auction.title} - ${auction.city}`, url });
+        return;
+      } catch {
+        // Fallback to menu
+      }
+    }
+    setShareOpen((prev) => !prev);
+  };
+
+  const handleCopyLink = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(getPropertyUrl());
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+      setShareOpen(false);
+    }, 1500);
+  };
+
+  const handleWhatsAppShare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = getPropertyUrl();
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${auction.title} (${auction.city}) - ${url}`)}`, "_blank");
+    setShareOpen(false);
+  };
 
   // Format Indian currency
   const formatINR = (val: number) => {
@@ -145,7 +186,35 @@ export default function PropertyCard({ auction }: PropertyCardProps) {
             </div>
           </div>
 
-          <div className="w-full md:w-auto flex items-center justify-end">
+          <div className="w-full md:w-auto flex items-center justify-end gap-2 relative">
+            <button
+              type="button"
+              onClick={handleNativeOrToggleShare}
+              aria-label="Share property"
+              className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-[#e5252a] hover:bg-slate-50 transition cursor-pointer"
+              title="Share property"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
+            {shareOpen && (
+              <div className="absolute right-0 bottom-11 z-30 w-44 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 text-xs font-semibold text-slate-700">
+                <button
+                  type="button"
+                  onClick={handleWhatsAppShare}
+                  className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-emerald-700"
+                >
+                  <Share2 className="w-3.5 h-3.5" /> WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? "Copied!" : "Copy Link"}
+                </button>
+              </div>
+            )}
             <Link
               href={`/auction/${auction.id}`}
               className="w-full md:w-auto text-center px-5 py-2 border-2 border-[#0284c7] hover:bg-[#0284c7] text-[#0284c7] hover:text-white text-xs sm:text-sm font-bold tracking-wider rounded transition uppercase cursor-pointer"

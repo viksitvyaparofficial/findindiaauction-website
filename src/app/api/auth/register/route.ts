@@ -67,7 +67,10 @@ export async function POST(req: NextRequest) {
     res.cookies.set("fia_user_session", "authenticated", { path: "/", maxAge: 7 * 86400, sameSite: "lax" });
     res.cookies.set("fia_user_profile", JSON.stringify(profile), { path: "/", maxAge: 7 * 86400, sameSite: "lax" });
     return res;
-  } catch {
-    return NextResponse.json({ error: "Registration failed." }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Registration failed." },
+      { status: 500 }
+    );
   }
 }
