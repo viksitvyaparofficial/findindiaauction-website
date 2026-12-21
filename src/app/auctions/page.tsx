@@ -22,10 +22,22 @@ function AuctionsContent() {
   const [activeSort, setActiveSort] = useState("default");
   const [activePill, setActivePill] = useState("all");
   const [selectedCity, setSelectedCity] = useState(cityParam || "Mumbai");
+  const [allProperties, setAllProperties] = useState(AUCTIONS_DATA);
+
+  React.useEffect(() => {
+    fetch("/api/properties")
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          setAllProperties(data.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Filter listings based on URL params and user selections
   const filteredListings = useMemo(() => {
-    let list = [...AUCTIONS_DATA];
+    let list = [...allProperties];
 
     if (selectedCity) {
       const cityLower = selectedCity.toLowerCase();
