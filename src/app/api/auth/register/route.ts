@@ -44,23 +44,27 @@ export async function POST(req: NextRequest) {
     if (password.length < 6) return NextResponse.json({ error: "Password must be at least 6 characters." }, { status: 400 });
 
     const profile = { name, email, phone, city: String(body.city || "").trim(), createdAt: new Date().toISOString() };
-    const client = getMongoClient();
-    if (client) {
-      const conn = await client;
-      const db = conn.db();
-      const existing = await db.collection("WebsiteUser").findOne({ $or: [{ email }, { phone }] });
-      if (existing) {
-        return NextResponse.json({ error: "An account with this email or mobile number already exists." }, { status: 409 });
+    try {
+      const client = getMongoClient();
+      if (client) {
+        const conn = await client;
+        const db = conn.db();
+        const existing = await db.collection("WebsiteUser").findOne({ $or: [{ email }, { phone }] });
+        if (existing) {
+          return NextResponse.json({ error: "An account with this email or mobile number already exists." }, { status: 409 });
+        }
+        const salt = crypto.randomBytes(16).toString("hex");
+        const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+        await db.collection("WebsiteUser").insertOne({
+          ...profile,
+          scryptHash: `${salt}:${hash}`,
+          status: "ACTIVE",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        });
       }
-      const salt = crypto.randomBytes(16).toString("hex");
-      const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-      await db.collection("WebsiteUser").insertOne({
-        ...profile,
-        scryptHash: `${salt}:${hash}`,
-        status: "ACTIVE",
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      });
+    } catch (dbErr) {
+      console.error("MongoDB fallback error:", dbErr);
     }
 
     const res = NextResponse.json({ ok: true, profile }, { status: 201 });
