@@ -1,7 +1,7 @@
 import { AUCTIONS_DATA, AuctionItem } from "@/data/auctions";
 
 const ADMIN_API_URL =
-  process.env.NEXT_PUBLIC_ADMIN_API_URL || "https://dashboard.findindiaauction.com/api/public/properties";
+  process.env.ADMIN_API_URL || process.env.NEXT_PUBLIC_ADMIN_API_URL || "";
 const BACKEND_PUBLIC_URL = `${process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "https://findindiaauction-backend.onrender.com"}/api/properties/public`;
 
 export async function fetchSyncedProperties(): Promise<AuctionItem[]> {
