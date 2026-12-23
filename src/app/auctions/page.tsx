@@ -85,7 +85,7 @@ function AuctionsContent() {
     }
 
     return list;
-  }, [selectedCity, catParam, bankParam, locParam, activePill, activeSort]);
+  }, [allProperties, selectedCity, catParam, bankParam, locParam, activePill, activeSort]);
 
   // Lookup city count from user's data
   const currentCityObj = CITIES_DATA.find(

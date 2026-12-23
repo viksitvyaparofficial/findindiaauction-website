@@ -64,8 +64,7 @@ export default function BankTabsSection() {
                   href={`/auctions?city=${encodeURIComponent(city.name)}`}
                   className="py-1 text-slate-700 hover:text-[#0284c7] hover:underline transition truncate"
                 >
-                  <span className="font-normal">{city.name}</span>{" "}
-                  <span className="text-slate-500">({city.count})</span>
+                  <span className="font-normal">{city.name}</span>
                 </Link>
               ))}
             </div>
