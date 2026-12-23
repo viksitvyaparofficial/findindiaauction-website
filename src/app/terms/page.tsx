@@ -69,7 +69,7 @@ export default function TermsPage() {
             <p>
               <strong>1st Week Refund Policy:</strong> If you are not satisfied with our subscription service, you are entitled to a 100% full refund
               upon submitting a cancellation request within the first 7 calendar days of purchase by emailing
-              <strong>findindiaauction@gmail.com</strong> or contacting <strong>+91 9540259535</strong>.
+              <strong>findindiaauction@gmail.com</strong> or contacting <strong>WhatsApp Support</strong>.
             </p>
           </section>
 
@@ -91,7 +91,7 @@ export default function TermsPage() {
           </section>
 
           <div className="pt-6 border-t border-slate-100 text-xs text-slate-500">
-            For any legal or compliance queries, please contact: <strong>findindiaauction@gmail.com</strong> | <strong>+91 9540259535</strong>
+            For any legal or compliance queries, please contact: <strong>findindiaauction@gmail.com</strong> | <strong>WhatsApp Support</strong>
           </div>
         </div>
       </main>

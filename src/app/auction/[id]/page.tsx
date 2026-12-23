@@ -320,7 +320,7 @@ export default function SingleAuctionPage() {
                       required
                       value={buyerPhone}
                       onChange={(e) => setBuyerPhone(e.target.value)}
-                      placeholder="e.g. 9540259535"
+                      placeholder="e.g. 9876543210"
                       className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#e5252a]"
                     />
                   </div>
@@ -337,7 +337,7 @@ export default function SingleAuctionPage() {
               <div className="mt-4 pt-3 border-t border-slate-100 text-center">
                 <span className="text-[11px] text-slate-400 block mb-1">Or Contact Directly:</span>
                 <p className="text-xs font-bold text-slate-800">
-                  Auction Support: <a href="tel:919540259535" className="text-[#e5252a]">+91 9540259535</a>
+                  Auction Support: <a href="https://wa.me/919540259535" target="_blank" rel="noopener noreferrer" className="text-[#e5252a]">WhatsApp Support</a>
                 </p>
               </div>
             </div>

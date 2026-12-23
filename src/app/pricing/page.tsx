@@ -53,7 +53,7 @@ export default function PricingPage() {
             <a href="mailto:findindiaauction@gmail.com" className="text-[#e5252a] font-semibold underline">
               findindiaauction@gmail.com
             </a>{" "}
-            / Call: <strong>+91 9540259535</strong>
+            / Call: <strong>WhatsApp Support</strong>
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function PricingPage() {
                 {/* Price Display */}
                 <div className="mb-4">
                   <div className="text-4xl sm:text-5xl font-black text-[#0284c7] tracking-tight">
-                    <span className="text-2xl mr-1 font-bold">₹</span>
+                    <span className="text-2xl mr-1 font-bold">â‚¹</span>
                     {plan.price}
                   </div>
 
@@ -142,9 +142,9 @@ export default function PricingPage() {
 
           <div className="flex items-center justify-center gap-4 mt-6 text-slate-500 text-xs">
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">Twitter</a>
-            <span>•</span>
+            <span>â€¢</span>
             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">Facebook</a>
-            <span>•</span>
+            <span>â€¢</span>
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 font-medium">LinkedIn</a>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function PricingPage() {
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                 We are committed to delivering the most reliable and exhaustive bank auction property notices in India. 
                 If you are unsatisfied for any reason within the first 7 days of subscribing, simply email findindiaauction@gmail.com 
-                or call our support team at +91-9540259535 for an immediate full refund.
+                or call our support team at WhatsApp Support for an immediate full refund.
               </p>
             </div>
           </div>
@@ -179,14 +179,14 @@ export default function PricingPage() {
                 onClick={() => setCheckoutModal(false)}
                 className="text-slate-400 hover:text-slate-700"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
             {paymentSuccess ? (
               <div className="text-center py-8 space-y-3">
                 <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
-                  ✓
+                  âœ“
                 </div>
                 <h4 className="text-lg font-bold text-slate-900">Subscription Confirmed!</h4>
                 <p className="text-xs text-slate-600">
@@ -202,7 +202,7 @@ export default function PricingPage() {
                   </div>
                   <div className="text-right">
                     <span className="text-xs font-semibold text-slate-500 block">Total Amount:</span>
-                    <strong className="text-lg font-extrabold text-[#0284c7]">₹ {selectedPlan.price}</strong>
+                    <strong className="text-lg font-extrabold text-[#0284c7]">â‚¹ {selectedPlan.price}</strong>
                     <span className="text-[10px] text-slate-400 block">(GST Included)</span>
                   </div>
                 </div>
@@ -215,11 +215,11 @@ export default function PricingPage() {
                   <p className="text-xs font-bold text-slate-800 mt-2">
                     UPI ID: <span className="text-[#e5252a]">findindiaauction@upi</span>
                   </p>
-                  <p className="text-[11px] text-slate-500">GPay • PhonePe • Paytm • BHIM • Net Banking</p>
+                  <p className="text-[11px] text-slate-500">GPay â€¢ PhonePe â€¢ Paytm â€¢ BHIM â€¢ Net Banking</p>
                 </div>
 
                 <div className="text-xs text-slate-500 bg-amber-50 p-3 rounded-lg border border-amber-200">
-                  For immediate activation assistance, contact our support team at <strong>+91 9540259535</strong>.
+                  For immediate activation assistance, contact our support team at <strong>WhatsApp Support</strong>.
                 </div>
 
                 <button

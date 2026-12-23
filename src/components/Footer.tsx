@@ -42,7 +42,9 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 text-slate-700">
                 <Phone className="w-3.5 h-3.5 text-[#e5252a]" />
-                <span>+91-9540259535</span>
+                <a href="https://wa.me/919540259535" target="_blank" rel="noopener noreferrer" className="hover:text-[#e5252a] underline">
+                  Chat on WhatsApp
+                </a>
               </div>
               <div className="flex items-center gap-2 text-slate-700">
                 <Mail className="w-3.5 h-3.5 text-[#e5252a]" />

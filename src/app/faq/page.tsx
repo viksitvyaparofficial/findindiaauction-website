@@ -118,10 +118,10 @@ export default function FaqPage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
               <a
-                href="tel:919540259535"
+                href="https://wa.me/919540259535" target="_blank" rel="noopener noreferrer"
                 className="px-5 py-2.5 bg-[#141b36] hover:bg-[#e5252a] text-white rounded-xl transition flex items-center gap-1.5"
               >
-                <Phone className="w-4 h-4" /> Call +91 9540259535
+                <Phone className="w-4 h-4" /> Call WhatsApp Support
               </a>
               <a
                 href="mailto:findindiaauction@gmail.com"

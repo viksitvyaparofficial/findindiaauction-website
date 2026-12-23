@@ -12,12 +12,12 @@ export async function fetchSyncedProperties(): Promise<AuctionItem[]> {
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) continue;
       const data = await res.json();
-      if (Array.isArray(data.items) && data.items.length > 0) {
+      if (Array.isArray(data.items)) {
         return data.items as AuctionItem[];
       }
     } catch {
       // try next source
     }
   }
-  return AUCTIONS_DATA;
+  return [];
 }

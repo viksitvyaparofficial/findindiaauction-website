@@ -77,12 +77,6 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-4 pt-4 text-xs sm:text-sm">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase text-slate-400 block">CALL / MOBILE</span>
-                    <a href="tel:919540259535" className="font-extrabold text-slate-900 hover:text-[#e5252a] block text-base mt-0.5">
-                      +91-9540259535
-                    </a>
-                  </div>
 
                   <div>
                     <span className="text-[11px] font-bold uppercase text-slate-400 block">CONTACT &amp; FEEDBACK</span>
@@ -196,7 +190,7 @@ export default function ContactPage() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="e.g. 9540259535"
+                        placeholder="e.g. 9876543210"
                         className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#e5252a] text-slate-900"
                       />
                     </div>

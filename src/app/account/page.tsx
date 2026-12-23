@@ -287,8 +287,6 @@ function AccountContent() {
   const navItems: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { key: "overview", label: "My Account", icon: User },
     { key: "profile", label: "My Profile", icon: Edit3 },
-    { key: "properties", label: "My Properties", icon: Building2 },
-    { key: "add-property", label: editingPropId ? "Edit Property" : "Add Property", icon: PlusCircle },
     { key: "saved", label: "Saved Properties", icon: Heart },
     { key: "shared", label: "Shared Properties", icon: Share2 },
     { key: "inquiries", label: "My Inquiries", icon: MessageSquare },

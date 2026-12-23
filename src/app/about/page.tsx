@@ -54,7 +54,7 @@ export default function AboutPage() {
 
               <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-slate-800">
                 <div className="bg-slate-50 px-4 py-2.5 rounded-lg border border-slate-200">
-                  Direct Line: <a href="tel:919540259535" className="text-[#e5252a]">+91 9540259535</a>
+                  WhatsApp: <a href="https://wa.me/919540259535" target="_blank" rel="noopener noreferrer" className="text-[#e5252a]">Chat on WhatsApp</a>
                 </div>
                 <div className="bg-slate-50 px-4 py-2.5 rounded-lg border border-slate-200">
                   Support: <a href="mailto:findindiaauction@gmail.com" className="text-[#e5252a]">findindiaauction@gmail.com</a>

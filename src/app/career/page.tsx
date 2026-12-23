@@ -234,7 +234,7 @@ export default function CareerPage() {
                 onClick={() => setApplicationModal(false)}
                 className="text-slate-400 hover:text-slate-700"
               >
-                ✕
+                âœ•
               </button>
             </div>
 

@@ -167,7 +167,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = "login" }: Au
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="e.g. 9540259535"
+                        placeholder="e.g. 9876543210"
                         className="w-full pl-10 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#e5252a] focus:border-transparent text-slate-900"
                       />
                     </div>

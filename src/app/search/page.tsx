@@ -23,15 +23,15 @@ export default function AdvanceSearchPage() {
   const [maxPrice, setMaxPrice] = useState("");
   const [possession, setPossession] = useState<"All" | "Physical" | "Symbolic">("All");
 
-  const [allProperties, setAllProperties] = useState<AuctionItem[]>(AUCTIONS_DATA);
-  const [filteredResults, setFilteredResults] = useState<AuctionItem[]>(AUCTIONS_DATA);
+  const [allProperties, setAllProperties] = useState<AuctionItem[]>([]);
+  const [filteredResults, setFilteredResults] = useState<AuctionItem[]>([]);
   const [hasSearched, setHasSearched] = useState(false);
 
   React.useEffect(() => {
     fetch("/api/properties")
       .then((r) => r.json())
       .then((data) => {
-        if (Array.isArray(data.items) && data.items.length > 0) {
+        if (Array.isArray(data.items)) {
           setAllProperties(data.items);
           setFilteredResults(data.items);
         }
@@ -247,7 +247,7 @@ export default function AdvanceSearchPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Minimum Price (₹)
+                      Minimum Price (â‚¹)
                     </label>
                     <input
                       type="number"
@@ -260,7 +260,7 @@ export default function AdvanceSearchPage() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Maximum Price (₹)
+                      Maximum Price (â‚¹)
                     </label>
                     <input
                       type="number"
@@ -377,7 +377,7 @@ export default function AdvanceSearchPage() {
                 Need Specific Location Notice?
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Contact our team at <strong>+91 9540259535</strong> or email <strong>findindiaauction@gmail.com</strong> for custom newspaper auction tear-sheets and DRT notifications.
+                Contact our team at <strong>WhatsApp Support</strong> or email <strong>findindiaauction@gmail.com</strong> for custom newspaper auction tear-sheets and DRT notifications.
               </p>
             </div>
           </div>

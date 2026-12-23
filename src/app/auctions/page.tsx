@@ -21,14 +21,14 @@ function AuctionsContent() {
 
   const [activeSort, setActiveSort] = useState("default");
   const [activePill, setActivePill] = useState("all");
-  const [selectedCity, setSelectedCity] = useState(cityParam || "Mumbai");
-  const [allProperties, setAllProperties] = useState(AUCTIONS_DATA);
+  const [selectedCity, setSelectedCity] = useState(cityParam || "");
+  const [allProperties, setAllProperties] = useState<typeof AUCTIONS_DATA>([]);
 
   React.useEffect(() => {
     fetch("/api/properties")
       .then((r) => r.json())
       .then((data) => {
-        if (Array.isArray(data.items) && data.items.length > 0) {
+        if (Array.isArray(data.items)) {
           setAllProperties(data.items);
         }
       })

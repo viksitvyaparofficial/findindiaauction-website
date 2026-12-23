@@ -77,8 +77,7 @@ export default function PrivacyPage() {
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
               <strong>Find India Auction / Privacy Officer</strong><br />
               FIND INDIA AUCTION<br />
-              Email: <strong>findindiaauction@gmail.com</strong><br />
-              Phone: <strong>+91-9540259535</strong>
+              Email: <strong>findindiaauction@gmail.com</strong>
             </div>
           </section>
         </div>
