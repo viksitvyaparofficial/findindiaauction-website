@@ -15,8 +15,23 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "https://findindiaauction-backend.onrender.com";
+    await fetch(`${backendUrl}/api/leads`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        mobile: phone,
+        phone,
+        propertyTitle: category,
+        city,
+        message,
+        status: "NEW",
+      }),
+    }).catch(() => {});
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
