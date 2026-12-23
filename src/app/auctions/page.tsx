@@ -40,16 +40,11 @@ function AuctionsContent() {
     let list = [...allProperties];
 
     if (selectedCity) {
-      const q = selectedCity.toLowerCase();
-      list = list.filter(
-        (i) =>
-          i.city.toLowerCase().includes(q) ||
-          i.address.toLowerCase().includes(q) ||
-          i.title.toLowerCase().includes(q) ||
-          i.propertyType.toLowerCase().includes(q) ||
-          (i.locality && i.locality.toLowerCase().includes(q)) ||
-          (i.bankName && i.bankName.toLowerCase().includes(q))
-      );
+      const words = selectedCity.toLowerCase().split(/\s+/).filter(Boolean);
+      list = list.filter((i) => {
+        const hay = `${i.city} ${i.address} ${i.title} ${i.propertyType} ${i.locality || ""} ${i.bankName || ""}`.toLowerCase();
+        return words.some((w) => hay.includes(w));
+      });
     }
 
     if (catParam) {
