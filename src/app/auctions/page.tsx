@@ -40,14 +40,16 @@ function AuctionsContent() {
     let list = [...allProperties];
 
     if (selectedCity) {
-      const cityLower = selectedCity.toLowerCase();
-      // If we have items for this city, match them, otherwise fallback to showing all relevant
-      const cityMatches = list.filter(
-        (i) => i.city.toLowerCase().includes(cityLower) || i.address.toLowerCase().includes(cityLower)
+      const q = selectedCity.toLowerCase();
+      list = list.filter(
+        (i) =>
+          i.city.toLowerCase().includes(q) ||
+          i.address.toLowerCase().includes(q) ||
+          i.title.toLowerCase().includes(q) ||
+          i.propertyType.toLowerCase().includes(q) ||
+          (i.locality && i.locality.toLowerCase().includes(q)) ||
+          (i.bankName && i.bankName.toLowerCase().includes(q))
       );
-      if (cityMatches.length > 0) {
-        list = cityMatches;
-      }
     }
 
     if (catParam) {
@@ -110,9 +112,10 @@ function AuctionsContent() {
               onChange={(e) => setSelectedCity(e.target.value)}
               className="py-1 px-2.5 font-bold text-slate-800 bg-slate-100 rounded-md border border-slate-300"
             >
+              <option value="">All Cities</option>
               {CITIES_DATA.map((c) => (
                 <option key={c.slug} value={c.name}>
-                  {c.name} ({c.count.toLocaleString()})
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -131,7 +134,7 @@ function AuctionsContent() {
             {/* Page Title: "8724 Bank Auction Flat in Mumbai" */}
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                {cityAuctionCount} Bank Auction {catParam || "Properties"} in {selectedCity}
+                {filteredListings.length} Bank Auction {catParam || "Properties"} {selectedCity ? `in ${selectedCity}` : ""}
               </h1>
               <p className="text-xs text-slate-500 mt-0.5">
                 SARFAESI public notices, sealed tender bids, and E-Auction schedules
