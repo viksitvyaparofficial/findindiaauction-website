@@ -82,7 +82,7 @@ export default function BankTabsSection() {
                   className="py-1 text-slate-700 hover:text-[#0284c7] hover:underline transition flex items-center justify-between"
                 >
                   <span className="font-normal truncate">{bank.name}</span>
-                  <span className="text-slate-500 ml-1 shrink-0">({bank.count.toLocaleString()})</span>
+                  <span className="text-slate-500 ml-1 shrink-0"></span>
                 </Link>
               ))}
             </div>

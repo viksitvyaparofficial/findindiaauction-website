@@ -95,7 +95,7 @@ export default function SitemapPage() {
                   className="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:bg-red-50/50 hover:text-[#e5252a] flex items-center justify-between"
                 >
                   <span className="font-bold text-slate-800">{cat.name}</span>
-                  <span className="text-slate-500">({cat.count.toLocaleString()})</span>
+                  <span className="text-slate-500"></span>
                 </Link>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function SitemapPage() {
                   className="p-3 rounded-lg bg-slate-50 border border-slate-200 hover:bg-red-50/50 hover:text-[#e5252a] flex items-center justify-between"
                 >
                   <span className="font-semibold text-slate-800 truncate">{bank.name}</span>
-                  <span className="text-slate-500 font-medium ml-1">({bank.count.toLocaleString()})</span>
+                  <span className="text-slate-500 font-medium ml-1"></span>
                 </Link>
               ))}
             </div>
@@ -148,7 +148,7 @@ export default function SitemapPage() {
                   className="p-2 rounded-lg bg-slate-50 hover:bg-red-50/50 hover:text-[#e5252a] border border-slate-100 flex items-center justify-between transition"
                 >
                   <span className="font-medium text-slate-800 truncate">{city.name}</span>
-                  <span className="text-[11px] text-slate-400 font-normal ml-1">({city.count.toLocaleString()})</span>
+                  <span className="text-[11px] text-slate-400 font-normal ml-1"></span>
                 </Link>
               ))}
             </div>
